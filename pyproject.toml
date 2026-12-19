@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ros2-tf-xacro-lint"
+version = "0.1.0"
+description = "零 ROS 2 环境 URDF / SDF / Bridge / Cartographer / Nav2 / Launch 静态体检与 TF 树可视化器"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "苏炜炜"}]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["ros2", "urdf", "xacro", "sdf", "nav2", "cartographer", "tf2", "linter", "svg"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+
+[project.scripts]
+ros2lint = "ros2lint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ros2lint*"]
